@@ -139,7 +139,8 @@
     .answer-review summary{font-weight:750;cursor:pointer}
     .answer-review p{margin:9px 0 0;color:var(--muted)}
     @media(max-width:900px){.exam-picker{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:650px){.setting-options{grid-template-columns:1fr}.area-results{grid-template-columns:1fr}}\n    @media(max-width:560px){.exam-picker{grid-template-columns:1fr}.exam-choice{min-height:180px}.timed-controls{flex-direction:column-reverse}.timed-controls button{width:100%}}
+    @media(max-width:650px){.setting-options{grid-template-columns:1fr}.area-results{grid-template-columns:1fr}}
+    @media(max-width:560px){.exam-picker{grid-template-columns:1fr}.exam-choice{min-height:180px}.timed-controls{flex-direction:column-reverse}.timed-controls button{width:100%}}
 
     @media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:54px 0}.hero-art{min-height:310px}.pillars{grid-template-columns:1fr}.exam-layout{grid-template-columns:1fr}.exam-aside{position:static}.section{padding:55px 0}.section-head{align-items:start;flex-direction:column}.source{align-items:flex-start;flex-direction:column}}
     @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.nav a:last-child{font-size:.78rem}.brand{font-size:.93rem}.hero-art{min-height:285px;padding:18px}.sheet{margin:25px auto;padding:18px}.q-actions{flex-direction:column-reverse}.q-actions button{width:100%}.trust-row{gap:7px}}
@@ -735,9 +736,10 @@
         const summary=document.createElement("summary");
         const isCorrect=examAnswers[index]===item.answer;
         summary.textContent=(examAnswers[index]===null?"Sin responder":isCorrect?"Correcta":"Para revisar")+" · Pregunta "+(index+1)+" · "+item.category;
+        const questionText=document.createElement("p");questionText.textContent=(item.passage?item.passage+" ":"")+item.prompt;
         const p=document.createElement("p");
         p.textContent=(examAnswers[index]===null?"Sin respuesta. ":"")+"Respuesta correcta: "+item.options[item.answer]+". "+item.explanation;
-        d.append(summary,p);review.append(d);
+        d.append(summary,questionText,p);review.append(d);
       });
       resultBox.append(kicker,heading,line,note,areas,advice,again,review);
       resultBox.focus();
