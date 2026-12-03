@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d3b">
+  <meta name="description" content="Práctica formativa, original y gratuita para familiarizarse con ejercicios de razonamiento y reflexión docente. No es una prueba oficial ni una evaluación psicológica.">
+  <title>Práctica de Humanidades | Preparación para aspirantes a docencia</title>
+  <style>
+    :root{--ink:#132d35;--muted:#577078;--teal:#176b63;--teal2:#dcefeb;--lime:#d8e983;--paper:#fbfaf6;--white:#fff;--line:#d8e2dd;--coral:#d98262;--shadow:0 18px 50px #153b3612;--radius:22px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+    a{color:var(--teal)}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid #dc9b41;outline-offset:3px}
+    .skip{position:absolute;top:-100px;left:12px;background:#fff;padding:10px;z-index:5}.skip:focus{top:12px}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{padding:22px 0;border-bottom:1px solid #e9e9e1}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.03em}
+    .mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--teal);color:#fff;font-size:1rem;letter-spacing:0}
+    .brand small{display:block;font-size:.65rem;letter-spacing:.13em;color:var(--muted);font-weight:700}
+    .nav a:last-child{font-size:.9rem;font-weight:700;text-decoration:none}
+    .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:50px;align-items:center;padding:76px 0 70px}
+    .eyebrow{margin:0 0 14px;color:var(--teal);font-size:.76rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.02;letter-spacing:-.06em;margin-bottom:22px;max-width:720px}
+    .lead{font-size:1.16rem;color:var(--muted);max-width:600px}
+    .hero-note{display:flex;align-items:flex-start;gap:12px;margin:26px 0 28px;padding:15px 17px;border-left:4px solid var(--coral);background:#f7eee7;border-radius:0 12px 12px 0;font-size:.93rem}
+    .hero-note strong{display:block}
+    .button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:48px;padding:11px 19px;border:0;border-radius:999px;background:var(--teal);color:#fff;text-decoration:none;font-weight:750;transition:transform .18s,background .18s}
+    .button:hover{transform:translateY(-2px);background:#10564f}
+    .button.secondary{background:transparent;color:var(--teal);border:1px solid #9bbab2}
+    .button.secondary:hover{background:var(--teal2)}
+    .hero-art{position:relative;min-height:355px;padding:30px;border-radius:34px;background:var(--teal2);overflow:hidden}
+    .orbit{position:absolute;width:280px;height:280px;border:1px solid #8ebdb2;border-radius:50%;right:-46px;top:-58px}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #8ebdb2;border-radius:50%;inset:28px}.orbit:after{inset:59px}
+    .sheet{position:relative;z-index:1;max-width:300px;margin:34px auto;background:#fff;border-radius:17px;padding:22px;box-shadow:var(--shadow);transform:rotate(-3deg)}
+    .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+    .sheet-head b{font-size:.8rem}.badge{border-radius:999px;background:#f3f6d7;color:#53621e;font-size:.67rem;padding:5px 9px;font-weight:800}
+    .line{height:9px;border-radius:8px;background:#edf1ef;margin:12px 0}.line.short{width:64%}
+    .answer{display:flex;gap:8px;margin-top:16px}.answer span{width:25px;height:25px;border:1px solid #ccdad4;border-radius:50%}.answer span:nth-child(2){background:var(--lime);border-color:var(--lime)}
+    .art-caption{position:absolute;bottom:26px;left:29px;color:#37615c;font-weight:750;font-size:.9rem}
+    .trust-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+    .trust-row span{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);font-size:.78rem;font-weight:650}
+    .section{padding:72px 0;border-top:1px solid #e9e9e1}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px}
+    h2{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.12;letter-spacing:-.04em;margin-bottom:10px}
+    .section-head p{color:var(--muted);margin:0;max-width:540px}
+    .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+    .card-number{display:grid;place-items:center;width:40px;height:40px;background:var(--teal2);color:var(--teal);border-radius:14px;font-weight:850;margin-bottom:18px}
+    .card h3{font-size:1.15rem;margin-bottom:8px}.card p{color:var(--muted);margin:0}
+    .exam-layout{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:start}
+    .exam-aside{background:var(--ink);color:#fff;border-radius:var(--radius);padding:24px;position:sticky;top:20px}
+    .exam-aside .eyebrow{color:var(--lime)}
+    .exam-aside h3{font-size:1.3rem;line-height:1.2}
+    .exam-aside p,.exam-aside li{color:#c5d3d0;font-size:.9rem}
+    .exam-aside ol{padding-left:20px}
+    .progress-label{display:flex;justify-content:space-between;font-size:.8rem;margin:22px 0 8px}
+    progress{width:100%;height:8px;accent-color:var(--lime)}
+    .question-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,4vw,36px);box-shadow:var(--shadow)}
+    .q-meta{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}
+    .q-count{font-size:.84rem;color:var(--muted);font-weight:700}
+    .q-category{font-size:.72rem;background:#edf5f2;color:var(--teal);border-radius:999px;padding:5px 10px;font-weight:800}
+    .question-card h3{font-size:clamp(1.2rem,2.8vw,1.65rem);line-height:1.35;margin:0 0 20px}
+    .options{display:grid;gap:11px}
+    .option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;transition:background .15s,border .15s}
+    .option:hover{background:#f5f9f7;border-color:#9bbab2}
+    .option input{margin-top:5px;accent-color:var(--teal)}
+    .option.selected{border-color:var(--teal);background:#eef7f4}
+    .q-actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}
+    .q-actions button{min-width:112px}
+    .feedback{margin-top:18px;padding:14px 16px;border-radius:13px;background:#f4f5ed}
+    .feedback.good{background:#e7f5ed}.feedback.review{background:#fff2e8}
+    .result{margin-top:20px;padding:24px;background:#f0f7f2;border:1px solid #c7ddd3;border-radius:18px}
+    .result-score{font-size:2.6rem;font-weight:850;letter-spacing:-.06em}
+    .review-list{padding-left:20px}
+    .reflection{background:#eef5f0;border-radius:30px;padding:clamp(22px,5vw,48px)}
+    .reflection-intro{max-width:730px;color:var(--muted)}
+    .reflection-form{display:grid;gap:16px;margin-top:24px}
+    .prompt{padding:17px 18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+    .prompt label{display:block;font-weight:750;margin-bottom:9px}
+    .prompt textarea{width:100%;resize:vertical;min-height:86px;padding:12px;border:1px solid #cbd8d3;border-radius:10px;color:var(--ink);background:#fff}
+    .reflection-note{padding:14px 16px;border-radius:12px;background:#fff8e9;color:#644c20;font-size:.9rem}
+    .source{display:flex;justify-content:space-between;gap:28px;align-items:center;background:var(--ink);color:#fff;border-radius:var(--radius);padding:28px}
+    .source p{margin:0;color:#d0ddda}.source a{color:var(--lime);font-weight:750}
+    footer{padding:34px 0;color:var(--muted);font-size:.83rem}
+    .hidden{display:none!important}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:54px 0}.hero-art{min-height:310px}.pillars{grid-template-columns:1fr}.exam-layout{grid-template-columns:1fr}.exam-aside{position:static}.section{padding:55px 0}.section-head{align-items:start;flex-direction:column}.source{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.nav a:last-child{font-size:.78rem}.brand{font-size:.93rem}.hero-art{min-height:285px;padding:18px}.sheet{margin:25px auto;padding:18px}.q-actions{flex-direction:column-reverse}.q-actions button{width:100%}.trust-row{gap:7px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#inicio"><span class="mark" aria-hidden="true">H</span><span>Humanidades<small>PRÁCTICA PARA ASPIRANTES A DOCENCIA</small></span></a>
+      <a href="#fuentes">Sobre esta práctica ↗</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap">
+    <section class="hero" id="inicio">
+      <div>
+        <p class="eyebrow">Preparación con honestidad y criterio</p>
+        <h1>Practica cómo piensas. Reflexiona sobre cómo enseñas.</h1>
+        <p class="lead">Una actividad formativa para familiarizarte con ejercicios de razonamiento y pensar en situaciones cotidianas de la docencia.</p>
+        <div class="hero-note"><span aria-hidden="true">✳</span><div><strong>Esto no es el examen oficial de la UES.</strong>Las preguntas son originales y no reproducen una prueba psicológica real. La sección de reflexión no tiene respuestas correctas ni genera un perfil psicológico.</div></div>
+        <a class="button" href="#razonamiento">Comenzar práctica <span aria-hidden="true">↓</span></a>
+        <div class="trust-row"><span>12 ejercicios originales</span><span>Sin cronómetro</span><span>Sin registro de respuestas</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="sheet"><div class="sheet-head"><b>Cuaderno de práctica</b><span class="badge">A TU RITMO</span></div><div class="line"></div><div class="line short"></div><div class="answer"><span></span><span></span><span></span><span></span></div><div class="line" style="margin-top:22px"></div><div class="line short"></div></div>
+        <div class="art-caption">Razonamiento + reflexión</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="como-funciona">
+      <div class="section-head"><div><p class="eyebrow">Antes de comenzar</p><h2 id="como-funciona">Dos momentos para prepararte</h2></div><p>La evaluación psicológica oficial tiene propósitos y condiciones que solo la institución puede definir. Este recurso te ayuda a practicar de forma general, sin intentar anticipar sus preguntas ni “ensayar” una personalidad.</p></div>
+      <div class="pillars">
+        <article class="card"><span class="card-number">01</span><h3>Razonamiento general</h3><p>Resuelve ejercicios propios de secuencias, comprensión verbal, proporciones y lógica. Al final verás explicaciones para aprender de cada respuesta.</p></article>
+        <article class="card"><span class="card-number">02</span><h3>Reflexión docente</h3><p>Piensa con sinceridad en tus hábitos, decisiones y experiencias. No hay puntaje: la reflexión es personal y no se envía a ningún sitio.</p></article>
+        <article class="card"><span class="card-number">03</span><h3>Conoce el alcance</h3><p>Humanidades informa sobre pruebas psicológicas estandarizadas. Esta página es un material independiente de orientación, no sustituye información ni evaluación profesional de la UES.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="razonamiento" aria-labelledby="titulo-practica">
+      <div class="section-head"><div><p class="eyebrow">Parte 1 · ejercicios originales</p><h2 id="titulo-practica">Práctica de razonamiento</h2></div><p>Elige una respuesta y avanza. Puedes volver a preguntas anteriores. El resultado solo resume esta práctica; no mide inteligencia ni determina aptitud para la docencia.</p></div>
+      <div class="exam-layout">
+        <aside class="exam-aside">
+          <p class="eyebrow">Tu recorrido</p>
+          <h3>Un ejercicio a la vez.</h3>
+          <p>No hay límite de tiempo. Lee cada planteamiento con calma; si una pregunta se complica, puedes continuar y volver.</p>
+          <ol><li>Lee el problema.</li><li>Selecciona una opción.</li><li>Revisa la explicación al terminar.</li></ol>
+          <div class="progress-label"><span>Progreso</span><span id="progressText">0 de 12</span></div>
+          <progress id="progress" max="12" value="0" aria-label="Progreso de la práctica"></progress>
+        </aside>
+        <div>
+          <div class="question-card" id="questionCard" aria-live="polite"></div>
+          <div id="results" class="result hidden" tabindex="-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reflexion" aria-labelledby="titulo-reflexion">
+      <div class="reflection">
+        <p class="eyebrow">Parte 2 · reflexión personal, sin puntaje</p>
+        <h2 id="titulo-reflexion">Piensa en tu manera de acompañar</h2>
+        <p class="reflection-intro">Las pruebas de personalidad no se preparan memorizando una respuesta “ideal”. Para esta reflexión, responde para ti mismo con honestidad. No incluyas información privada de otras personas.</p>
+        <div class="reflection-note"><strong>Privacidad:</strong> lo que escribas se mantiene solo en esta pestaña. No se guarda, transmite, califica ni comparte. Si recargas o cierras la página, se borrará.</div>
+        <form class="reflection-form" id="reflectionForm">
+          <div class="prompt"><label for="r1">¿Qué haces cuando recibes una crítica o una sugerencia sobre tu trabajo?</label><textarea id="r1" autocomplete="off"></textarea></div>
+          <div class="prompt"><label for="r2">¿Cómo reaccionas cuando un plan cambia a última hora?</label><textarea id="r2" autocomplete="off"></textarea></div>
+          <div class="prompt"><label for="r3">¿Qué haces si un estudiante no comprende una explicación?</label><textarea id="r3" autocomplete="off"></textarea></div>
+          <div class="prompt"><label for="r4">¿Qué aspecto de tu comunicación quisieras seguir fortaleciendo?</label><textarea id="r4" autocomplete="off"></textarea></div>
+          <div class="prompt"><label for="r5">¿Cómo procuras escuchar a alguien que piensa distinto a ti?</label><textarea id="r5" autocomplete="off"></textarea></div>
+          <div class="prompt"><label for="r6">¿Qué apoyo o aprendizaje te ayudaría a ejercer mejor la docencia?</label><textarea id="r6" autocomplete="off"></textarea></div>
+        </form>
+        <p style="margin:18px 0 0;color:var(--muted);font-size:.89rem">Puedes dejar las respuestas en blanco y reflexionar mentalmente. La UES determina cómo y cuándo administra sus evaluaciones.</p>
+      </div>
+    </section>
+
+    <section class="section" id="fuentes" aria-labelledby="titulo-fuentes">
+      <div class="source">
+        <div><p class="eyebrow" style="color:var(--lime)">Información institucional</p><h2 id="titulo-fuentes">Consulta las indicaciones oficiales</h2><p>La Facultad de Ciencias y Humanidades describe los requisitos de ingreso y las pruebas psicológicas para sus carreras docentes.</p></div>
+        <a href="https://humanidades.ues.edu.sv/?p=3877" target="_blank" rel="noopener noreferrer">Leer información de Humanidades ↗</a>
+      </div>
+      <p style="margin:18px 4px 0;color:var(--muted);font-size:.86rem">Fuente consultada: Facultad de Ciencias y Humanidades, Universidad de El Salvador, “Carreras que habilitan el ejercicio de la docencia en Humanidades”. La página institucional señala dos pruebas psicológicas estandarizadas: inteligencia general y personalidad. Verifica con la Facultad cualquier cambio, fecha o procedimiento de tu convocatoria.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">Recurso educativo independiente · No oficial · Sin afiliación con la Universidad de El Salvador</div></footer>
+
+  <script>
+    const questions = [
+      {category:"Secuencias numéricas",prompt:"Observa la secuencia: 2, 6, 12, 20, 30, … ¿qué número continúa?",options:["36","40","42","44"],answer:2,why:"Las diferencias aumentan de dos en dos: +4, +6, +8, +10. La siguiente diferencia es +12, así que 30 + 12 = 42."},
+      {category:"Razonamiento verbal",prompt:"Brújula se relaciona con norte del mismo modo que termómetro se relaciona con…",options:["calor","temperatura","clima","mercurio"],answer:1,why:"La brújula permite identificar la dirección norte; el termómetro permite medir la temperatura."},
+      {category:"Lógica",prompt:"Todos los miembros del equipo entregaron su informe. Elena pertenece al equipo. ¿Qué conclusión se desprende necesariamente?",options:["Elena entregó su informe.","Elena fue la primera en entregar.","Todos los informes son iguales.","El equipo recibió una calificación alta."],answer:0,why:"Si todos los miembros entregaron el informe y Elena pertenece al equipo, entonces Elena también lo entregó. Las demás opciones agregan datos que no aparecen."},
+      {category:"Proporciones",prompt:"Cinco cuadernos cuestan $15 al mismo precio por unidad. ¿Cuánto cuestan ocho cuadernos?",options:["$18","$21","$24","$30"],answer:2,why:"Cada cuaderno cuesta $15 ÷ 5 = $3. Ocho cuadernos cuestan 8 × $3 = $24."},
+      {category:"Secuencias verbales",prompt:"¿Qué letra sigue en esta secuencia: A, C, F, J, O, …?",options:["S","T","U","V"],answer:2,why:"Las posiciones avanzan +2, +3, +4 y +5: A(1), C(3), F(6), J(10), O(15). Sigue +6: posición 21, la letra U."},
+      {category:"Comprensión",prompt:"Lee: “El grupo comenzó la actividad sin conexión. Cuando volvió Internet, dos estudiantes enviaron su trabajo digital y los demás entregaron la hoja impresa”. ¿Qué se puede afirmar?",options:["Todos tenían conexión durante la actividad.","Se aceptaron dos formas de entrega.","La actividad se suspendió.","Los trabajos impresos se entregaron tarde."],answer:1,why:"El texto dice que se recibieron entregas digitales e impresas. No indica que todos tuvieran conexión ni que una modalidad se considerara tardía."},
+      {category:"Razonamiento numérico",prompt:"Una clase inicia a las 8:20 y dura 45 minutos. ¿A qué hora termina?",options:["8:55","9:00","9:05","9:15"],answer:2,why:"De 8:20 a 9:00 transcurren 40 minutos; faltan 5. Termina a las 9:05."},
+      {category:"Lógica",prompt:"Ningún material reutilizable se desecha al terminar el taller. Algunas cartulinas son materiales reutilizables. ¿Qué conclusión es válida?",options:["Algunas cartulinas no se desechan al terminar el taller.","Todas las cartulinas son reutilizables.","Ninguna cartulina se utiliza en talleres.","Todos los materiales son cartulinas."],answer:0,why:"Las cartulinas que son reutilizables pertenecen al grupo de materiales que no se desechan al terminar."},
+      {category:"Atención a patrones",prompt:"¿Cuál número no sigue la regla “ser múltiplo de 3”?",options:["18","27","35","42"],answer:2,why:"18, 27 y 42 son divisibles entre 3. 35 no lo es."},
+      {category:"Proporciones",prompt:"Una docente prepara 4 tarjetas para cada uno de 6 equipos. ¿Cuántas tarjetas necesita en total?",options:["10","20","24","28"],answer:2,why:"Se necesitan 4 tarjetas para cada uno de 6 equipos: 4 × 6 = 24."},
+      {category:"Razonamiento verbal",prompt:"Elige la palabra que completa mejor la relación: “Escuchar es a diálogo como observar es a…”",options:["análisis","ruido","velocidad","memoria"],answer:0,why:"Escuchar contribuye al diálogo; observar contribuye al análisis. Es una relación de acción y proceso asociado."},
+      {category:"Lógica",prompt:"Si hoy es martes, ¿qué día será dentro de 10 días?",options:["Jueves","Viernes","Sábado","Domingo"],answer:1,why:"Siete días después será martes; tres días más tarde será viernes. Por tanto, dentro de 10 días será viernes."}
+    ];
+    let current=0;
+    const chosen=Array(questions.length).fill(null);
+    const card=document.getElementById("questionCard");
+    const progress=document.getElementById("progress");
+    const progressText=document.getElementById("progressText");
+    const results=document.getElementById("results");
+    function render(){
+      const q=questions[current];
+      card.innerHTML="";
+      const meta=document.createElement("div");meta.className="q-meta";
+      const count=document.createElement("span");count.className="q-count";count.textContent="Ejercicio "+(current+1)+" de "+questions.length;
+      const cat=document.createElement("span");cat.className="q-category";cat.textContent=q.category;
+      meta.append(count,cat);
+      const title=document.createElement("h3");title.id="questionTitle";title.textContent=q.prompt;
+      const group=document.createElement("div");group.className="options";group.setAttribute("role","radiogroup");group.setAttribute("aria-labelledby","questionTitle");
+      q.options.forEach((option,index)=>{
+        const label=document.createElement("label");label.className="option"+(chosen[current]===index?" selected":"");
+        const input=document.createElement("input");input.type="radio";input.name="answer";input.value=index;input.checked=chosen[current]===index;
+        input.addEventListener("change",()=>{chosen[current]=index;render()});
+        const text=document.createElement("span");text.textContent=option;label.append(input,text);group.append(label);
+      });
+      const actions=document.createElement("div");actions.className="q-actions";
+      const prev=document.createElement("button");prev.type="button";prev.className="button secondary";prev.textContent="← Anterior";prev.disabled=current===0;prev.addEventListener("click",()=>{current--;render();card.focus()});
+      const next=document.createElement("button");next.type="button";next.className="button";next.textContent=current===questions.length-1?"Ver resultado":"Siguiente →";
+      next.addEventListener("click",()=>{if(chosen[current]===null){let notice=card.querySelector(".feedback");if(!notice){notice=document.createElement("p");notice.className="feedback review";notice.setAttribute("role","status");card.append(notice)}notice.textContent="Selecciona una opción para continuar." ;return}if(current<questions.length-1){current++;render();card.focus()}else showResults()});
+      actions.append(prev,next);card.append(meta,title,group,actions);
+      progress.value=chosen.filter(x=>x!==null).length;progressText.textContent=progress.value+" de "+questions.length+" respondidos";
+    }
+    card.tabIndex=-1;
+    function showResults(){
+      const correct=chosen.reduce((total,value,index)=>total+(value===questions[index].answer?1:0),0);
+      const percent=Math.round(correct/questions.length*100);
+      const title=percent>=80?"Buen trabajo de práctica":percent>=50?"Sigue practicando con calma":"Cada explicación es una oportunidad para aprender";
+      results.innerHTML="";
+      const heading=document.createElement("h3");heading.textContent=title;
+      const score=document.createElement("p");score.className="result-score";score.textContent=correct+" de "+questions.length;
+      const summary=document.createElement("p");summary.textContent="Respuestas correctas en esta práctica ("+percent+"%). Este resultado no es una evaluación psicológica ni representa un criterio de admisión.";
+      const review=document.createElement("ol");review.className="review-list";
+      questions.forEach((q,index)=>{const item=document.createElement("li");item.style.marginBottom="12px";const strong=document.createElement("strong");strong.textContent=(chosen[index]===q.answer?"Correcta · ":"Para revisar · ")+q.category;const detail=document.createElement("div");detail.textContent=q.why;item.append(strong,detail);review.append(item)});
+      const restart=document.createElement("button");restart.type="button";restart.className="button";restart.textContent="Intentar de nuevo";restart.addEventListener("click",()=>{chosen.fill(null);current=0;results.classList.add("hidden");card.classList.remove("hidden");render();card.focus()});
+      results.append(heading,score,summary,review,restart);results.classList.remove("hidden");card.classList.add("hidden");results.focus();progress.value=questions.length;progressText.textContent=questions.length+" de "+questions.length+" revisados";
+    }
+    render();
+    document.getElementById("reflectionForm").addEventListener("submit",event=>event.preventDefault());
+  </script>
+</body>
+</html>
