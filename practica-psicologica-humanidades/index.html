@@ -421,7 +421,7 @@
     function renderTimedQuestion(){
       if(examFinished)return;
       const item=activeQuestions[examIndex];
-      answeredCurrent=false;nextButton.disabled=true;
+      answeredCurrent=false;nextButton.disabled=true;nextButton.textContent="Siguiente pregunta →";
       examProgress.max=activeQuestions.length;examProgress.value=examIndex;
       examProgressText.textContent=(examIndex+1)+" / "+activeQuestions.length;
       questionBox.innerHTML="";
