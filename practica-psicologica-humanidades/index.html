@@ -90,6 +90,19 @@
     footer{padding:34px 0;color:var(--muted);font-size:.83rem}
     .hidden{display:none!important}
 
+    .exam-settings{margin:0 0 20px;padding:21px 23px;border:1px solid var(--line);border-radius:18px;background:#fff}
+    .exam-settings legend{padding:0 8px;font-weight:850;color:var(--ink)}
+    .setting-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .setting-options label{display:flex;align-items:flex-start;gap:10px;padding:14px;border:1px solid var(--line);border-radius:13px;cursor:pointer}
+    .setting-options input,.check-setting input{margin-top:5px;accent-color:var(--teal)}
+    .setting-options strong,.setting-options small{display:block}
+    .setting-options small,.setting-help{font-size:.82rem;color:var(--muted)}
+    .setting-help{margin:13px 0 0}
+    .accessibility-options{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+    .check-setting{display:flex;align-items:flex-start;gap:8px;font-weight:700}
+    .font-controls{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:700}
+    .font-controls button{min-width:39px;min-height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--teal);font-weight:850}
+    .font-controls button:hover{background:var(--teal2)}
     .exam-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
     .exam-choice{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:220px;padding:21px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);box-shadow:var(--shadow);transition:transform .16s,border-color .16s}
     .exam-choice:hover{transform:translateY(-3px);border-color:#76a99d}
@@ -103,7 +116,7 @@
     .timed-label{font-weight:800}.timer{font-variant-numeric:tabular-nums;font-size:1.2rem;font-weight:900;color:var(--teal);padding:8px 13px;background:var(--teal2);border-radius:12px}
     .timer.warning{color:#a24428;background:#fff0e9}
     .timed-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-bottom:22px}
-    .timed-question h3{font-size:clamp(1.22rem,3vw,1.75rem);line-height:1.35;margin:12px 0 20px}
+    .timed-question h3{font-size:calc(1.45rem * var(--quiz-scale, 1));line-height:1.4;margin:12px 0 20px}.timed-option{font-size:calc(1rem * var(--quiz-scale, 1))}.reading-passage{padding:15px 17px;margin:10px 0 15px;border-left:4px solid var(--teal);border-radius:0 12px 12px 0;background:#f0f6f2;color:var(--ink);font-size:calc(1rem * var(--quiz-scale, 1));line-height:1.7}.area-results{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}.area-result{padding:14px;border:1px solid #cdded5;border-radius:13px;background:#fff}.area-result strong{display:block}.area-result span{color:var(--muted);font-size:.87rem}.area-advice{color:var(--muted);font-size:.9rem;margin:14px 0}
     .timed-options{display:grid;gap:10px}
     .timed-option{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer}
     .timed-option:hover{background:#f4f8f6;border-color:#94b8ad}
@@ -125,7 +138,7 @@
     .answer-review summary{font-weight:750;cursor:pointer}
     .answer-review p{margin:9px 0 0;color:var(--muted)}
     @media(max-width:900px){.exam-picker{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.exam-picker{grid-template-columns:1fr}.exam-choice{min-height:180px}.timed-controls{flex-direction:column-reverse}.timed-controls button{width:100%}}
+    @media(max-width:650px){.setting-options{grid-template-columns:1fr}.area-results{grid-template-columns:1fr}}\n    @media(max-width:560px){.exam-picker{grid-template-columns:1fr}.exam-choice{min-height:180px}.timed-controls{flex-direction:column-reverse}.timed-controls button{width:100%}}
 
     @media(max-width:800px){.hero{grid-template-columns:1fr;gap:30px;padding:54px 0}.hero-art{min-height:310px}.pillars{grid-template-columns:1fr}.exam-layout{grid-template-columns:1fr}.exam-aside{position:static}.section{padding:55px 0}.section-head{align-items:start;flex-direction:column}.source{align-items:flex-start;flex-direction:column}}
     @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.nav a:last-child{font-size:.78rem}.brand{font-size:.93rem}.hero-art{min-height:285px;padding:18px}.sheet{margin:25px auto;padding:18px}.q-actions{flex-direction:column-reverse}.q-actions button{width:100%}.trust-row{gap:7px}}
@@ -187,19 +200,41 @@
 
     
     <section class="section" id="evaluaciones" aria-labelledby="titulo-evaluaciones">
-      <div class="section-head"><div><p class="eyebrow">Nuevo · evaluaciones con tiempo</p><h2 id="titulo-evaluaciones">Elige una evaluación</h2></div><p>Practica con preguntas originales de razonamiento. Cada respuesta recibe retroalimentación inmediata; al final verás aciertos y nota sobre 10. El resultado es formativo y no predice ni sustituye la evaluación de la UES.</p></div>
-      <div class="exam-picker" id="examPicker">
-        <button class="exam-choice" type="button" data-exam-size="20"><span class="count">20</span><strong>Evaluación breve</strong><span class="time">25 minutos</span><small>20 preguntas · práctica rápida</small></button>
-        <button class="exam-choice" type="button" data-exam-size="50"><span class="count">50</span><strong>Evaluación intermedia</strong><span class="time">60 minutos</span><small>50 preguntas · práctica amplia</small></button>
-        <button class="exam-choice" type="button" data-exam-size="75"><span class="count">75</span><strong>Evaluación extensa</strong><span class="time">90 minutos</span><small>75 preguntas · recorrido profundo</small></button>
-        <button class="exam-choice" type="button" data-exam-size="100"><span class="count">100</span><strong>Evaluación completa</strong><span class="time">120 minutos</span><small>100 preguntas · evaluación más extensa</small></button>
+      <div class="section-head"><div><p class="eyebrow">Evaluaciones aleatorias</p><h2 id="titulo-evaluaciones">Elige cómo practicar</h2></div><p>El banco contiene preguntas originales de seis áreas. Cada intento presenta una muestra equilibrada y diferente, con el orden de preguntas y opciones mezclado. Los resultados son formativos; no son un diagnóstico ni predicen la evaluación oficial.</p></div>
+      <div id="examSetup">
+        <fieldset class="exam-settings">
+          <legend>Modalidad y accesibilidad</legend>
+          <div class="setting-options">
+            <label><input type="radio" name="feedbackMode" value="practice" checked> <span><strong>Práctica guiada</strong><small>Retroalimentación después de cada respuesta.</small></span></label>
+            <label><input type="radio" name="feedbackMode" value="simulation"> <span><strong>Modo simulacro</strong><small>Respuestas y explicaciones al terminar.</small></span></label>
+          </div>
+          <div class="accessibility-options">
+            <label class="check-setting"><input type="checkbox" id="untimedToggle"> Practicar sin temporizador</label>
+            <div class="font-controls" aria-label="Tamaño del texto de las preguntas">
+              <span>Tamaño del texto</span>
+              <button type="button" id="fontDown" aria-label="Reducir tamaño del texto">A−</button>
+              <button type="button" id="fontUp" aria-label="Aumentar tamaño del texto">A+</button>
+            </div>
+          </div>
+          <p class="setting-help">El modo sin temporizador es una opción de estudio y no representa un ajuste oficial de la UES. Las respuestas no se guardan ni se envían.</p>
+        </fieldset>
+        <div class="exam-picker" id="examPicker">
+          <button class="exam-choice" type="button" data-exam-size="20"><span class="count">20</span><strong>Evaluación breve</strong><span class="time">25 minutos</span><small>20 preguntas · práctica rápida</small></button>
+          <button class="exam-choice" type="button" data-exam-size="50"><span class="count">50</span><strong>Evaluación intermedia</strong><span class="time">60 minutos</span><small>50 preguntas · práctica amplia</small></button>
+          <button class="exam-choice" type="button" data-exam-size="75"><span class="count">75</span><strong>Evaluación extensa</strong><span class="time">90 minutos</span><small>75 preguntas · recorrido profundo</small></button>
+          <button class="exam-choice" type="button" data-exam-size="100"><span class="count">100</span><strong>Evaluación completa</strong><span class="time">120 minutos</span><small>100 preguntas · evaluación más extensa</small></button>
+        </div>
+        <p class="exam-note"><strong>Sobre los tiempos:</strong> son sugerencias para esta práctica, no tiempos oficiales de la UES. El reloj comienza al iniciar el examen. Si se activa la opción sin temporizador, puedes avanzar a tu ritmo. Si el tiempo llega a cero, las preguntas sin responder cuentan como incorrectas.</p>
       </div>
-      <p class="exam-note"><strong>Sobre los tiempos:</strong> son tiempos sugeridos para esta práctica, no los tiempos oficiales de la UES. El reloj inicia al pulsar “Comenzar”. En cada intento se selecciona una muestra equilibrada de las cuatro áreas y se mezclan el orden de las preguntas y las opciones. Si el tiempo llega a cero, se cierra la evaluación y las preguntas sin responder cuentan como incorrectas.</p>
-      <div class="timed-exam hidden" id="timedExam" aria-live="polite">
-        <div class="timed-top"><div><span class="eyebrow">Evaluación cronometrada</span><div class="timed-label" id="timedLabel"></div></div><div class="timer" id="timer" role="timer" aria-label="Tiempo restante"></div></div>
+      <div class="timed-exam hidden" id="timedExam">
+        <div class="timed-top"><div><span class="eyebrow" id="modeEyebrow">Evaluación</span><div class="timed-label" id="timedLabel"></div></div><div class="timer" id="timer" aria-label="Tiempo restante"></div></div>
         <div class="timed-progress"><progress id="timedProgress" max="100" value="0" aria-label="Progreso de evaluación"></progress><span id="timedProgressText"></span></div>
         <div id="timedQuestion" class="timed-question"></div>
-        <div class="timed-controls"><button class="button secondary" type="button" id="quitExam">Salir de la evaluación</button><button class="button" type="button" id="nextTimed" disabled>Siguiente pregunta →</button></div>
+        <div class="timed-controls">
+          <button class="button secondary" type="button" id="previousTimed" disabled>← Anterior</button>
+          <button class="button secondary" type="button" id="skipTimed">Saltar por ahora</button>
+          <button class="button" type="button" id="nextTimed" disabled>Siguiente pregunta →</button>
+        </div>
       </div>
       <div class="timed-result hidden" id="timedResult" tabindex="-1"></div>
     </section>
@@ -458,6 +493,97 @@
       examBank.push({category:"Lógica y comprensión",prompt,options:rotated,answer:rotated.indexOf(options[answer]),explanation});
     });
 
+
+    const readingPassages=[
+      {text:"Durante una jornada, la conexión a Internet se interrumpió. La docente repartió una guía impresa y organizó parejas para resolver ejercicios. Cuando el servicio volvió, cada pareja revisó sus respuestas y envió una fotografía del trabajo.",
+       items:[
+        ["¿Qué material repartió la docente?",["Una guía impresa","Un video","Un examen oral","Un libro de lectura"],0,"El texto señala que la docente repartió una guía impresa."],
+        ["¿Cómo trabajaron los estudiantes durante la interrupción?",["En parejas","Cada uno en una computadora","En grupos de diez","Suspendieron el trabajo"],0,"La docente organizó parejas para resolver los ejercicios."],
+        ["¿Qué hicieron cuando volvió la conexión?",["Revisaron las respuestas y enviaron una foto","Comenzaron otra clase","Descargaron un libro","Se retiraron del centro"],0,"El texto indica que revisaron sus respuestas y enviaron una fotografía."],
+        ["¿Qué propósito tuvo la guía impresa?",["Permitir que la actividad continuara sin Internet","Reemplazar todas las clases digitales","Evaluar el uso de teléfonos","Evitar el trabajo en parejas"],0,"La guía permitió continuar el trabajo pese a la interrupción de la conexión."],
+        ["¿Qué no se puede concluir del texto?",["Que cada estudiante tenía un teléfono propio","Que trabajaron en parejas","Que usaron una guía impresa","Que luego enviaron una foto"],0,"El texto no informa si cada estudiante tenía teléfono propio."]
+       ]},
+      {text:"La biblioteca de una escuela abrió treinta minutos antes durante una prueba de cuatro semanas. El promedio de visitantes por día pasó de 18 a 24. El informe registró la asistencia, pero no comparó calificaciones ni preguntó por qué acudían los estudiantes.",
+       items:[
+        ["¿Cuánto antes abrió la biblioteca durante la prueba?",["Treinta minutos","Quince minutos","Una hora","Dos horas"],0,"El horario se adelantó treinta minutos."],
+        ["¿Cuánto duró la prueba?",["Cuatro semanas","Dos días","Un trimestre","Seis meses"],0,"El texto especifica una prueba de cuatro semanas."],
+        ["¿A cuánto llegó el promedio diario de visitantes?",["24","18","30","42"],0,"El promedio diario pasó a 24 visitantes."],
+        ["¿Qué dato registró el informe?",["La asistencia","Las calificaciones","Las razones de cada visita","El tiempo de lectura"],0,"El informe registró la asistencia, pero no los otros datos."],
+        ["¿Qué conclusión evita atribuir una causa sin evidencia?",["La asistencia aumentó durante la prueba, pero no se sabe por qué","El horario nuevo mejoró las calificaciones","Todos acudieron por el cambio de horario","La biblioteca fue más útil para cada estudiante"],0,"El registro muestra un aumento, pero no investigó las razones ni midió calificaciones."]
+       ]},
+      {text:"Un grupo cuidó un huerto escolar durante tres semanas. Regó las plantas los lunes y miércoles, midió su altura los viernes y anotó los datos en una tabla. El grupo no aplicó fertilizantes y mantuvo las plantas en el mismo lugar.",
+       items:[
+        ["¿Qué días regó el grupo las plantas?",["Lunes y miércoles","Martes y jueves","Miércoles y viernes","Todos los días"],0,"El texto indica que regaron lunes y miércoles."],
+        ["¿Cuándo midieron la altura?",["Los viernes","Los lunes","Los miércoles","Los domingos"],0,"Las mediciones se realizaron los viernes."],
+        ["¿Dónde anotaron los datos?",["En una tabla","En un mapa","En una grabación","En una lista de asistencia"],0,"El grupo registró las mediciones en una tabla."],
+        ["¿Qué práctica no realizó el grupo?",["Aplicar fertilizantes","Regar las plantas","Medir su altura","Cuidar el huerto"],0,"El texto aclara que no aplicaron fertilizantes."],
+        ["¿Qué condición mantuvieron constante?",["El lugar de las plantas","La cantidad de lluvia","La altura de las plantas","El tipo de semilla"],0,"Mantuvieron las plantas en el mismo lugar."]
+       ]},
+      {text:"El autobús de una visita educativa salió del centro a las 8:10 y llegó al museo a las 9:00. La visita guiada duró noventa minutos. Después, el grupo almorzó y regresó al centro por la tarde.",
+       items:[
+        ["¿Cuánto duró el viaje de ida?",["50 minutos","40 minutos","60 minutos","90 minutos"],0,"De 8:10 a 9:00 transcurren 50 minutos."],
+        ["¿A qué hora terminó la visita guiada?",["10:30","10:00","11:00","11:30"],0,"Noventa minutos después de las 9:00 son las 10:30."],
+        ["¿Qué actividad ocurrió después de la visita guiada?",["El almuerzo","La salida del centro","La llegada al museo","La revisión de una evaluación"],0,"El grupo almorzó después de la visita guiada."],
+        ["¿En qué momento salió el autobús del centro?",["8:10","9:00","10:30","Por la tarde"],0,"La salida está indicada a las 8:10."],
+        ["¿Qué dato no proporciona el texto?",["La hora exacta de regreso al centro","La duración de la visita guiada","La hora de llegada al museo","La hora de salida"],0,"Solo se dice que regresaron por la tarde, sin indicar una hora exacta."]
+       ]},
+      {text:"Al investigar un tema, una estudiante revisó quién escribió un artículo, su fecha de publicación y las fuentes citadas. Luego comparó una afirmación con otro texto y distinguió entre los datos verificables y la opinión del autor.",
+       items:[
+        ["¿Qué revisó sobre el artículo?",["Autor, fecha y fuentes","Solo el título","El color de la página","La cantidad de imágenes"],0,"El texto menciona autoría, fecha de publicación y referencias."],
+        ["¿Con qué comparó una afirmación?",["Con otro texto","Con una ilustración","Con una lista de asistencia","Con una opinión propia"],0,"La estudiante contrastó la afirmación con otra fuente."],
+        ["¿Qué distinguió en el texto?",["Datos verificables y opinión","Títulos y subtítulos","Preguntas y respuestas","Imágenes y colores"],0,"El relato dice que separó los datos verificables de la opinión del autor."],
+        ["¿Cuál es el propósito más probable de esas acciones?",["Valorar la confiabilidad de la información","Memorizar cada párrafo","Encontrar errores de ortografía solamente","Reducir la longitud del artículo"],0,"Revisar autor, fecha y fuentes ayuda a valorar la confiabilidad."],
+        ["¿Qué práctica fortalece el análisis?",["Contrastar información con otra fuente","Aceptar toda afirmación sin revisión","Usar solo el título","Ignorar la fecha de publicación"],0,"La comparación entre fuentes ayuda a revisar las afirmaciones."]
+       ]},
+      {text:"Un cuestionario se envió a 40 estudiantes y respondieron 32. De quienes contestaron, 20 dijeron usar Internet a diario, 9 algunas veces por semana y 3 rara vez. El reporte describió a las personas que respondieron.",
+       items:[
+        ["¿A cuántos estudiantes se envió el cuestionario?",["40","32","20","9"],0,"El cuestionario se envió a 40 estudiantes."],
+        ["¿Cuántas personas respondieron?",["32","40","20","3"],0,"El texto dice que respondieron 32."],
+        ["¿Cuántas personas que respondieron usaban Internet a diario?",["20","9","3","32"],0,"Veinte personas indicaron que lo usaban a diario."],
+        ["¿Qué grupo tuvo menos respuestas?",["Quienes lo usaban rara vez","Quienes lo usaban a diario","Quienes lo usaban algunas veces por semana","No se puede saber"],0,"Tres personas dijeron usar Internet rara vez; es la cifra menor."],
+        ["¿A quiénes describe directamente el reporte?",["A quienes respondieron","A los 40 estudiantes por igual","A todos los estudiantes del país","Solo a quienes usan Internet a diario"],0,"El reporte describe las respuestas recibidas; no se indica que todas las personas convocadas respondieran."]
+       ]}
+    ];
+    readingPassages.forEach(group=>group.items.forEach(([prompt,options,answer,explanation])=>{
+      examBank.push({category:"Comprensión lectora",passage:group.text,prompt,options,answer,explanation});
+    }));
+    const spatialData=[
+      ["Completa el patrón: ●, ▲, ■, ●, ▲, …",["■","●","▲","◆"],0,"El patrón repite tres figuras: círculo, triángulo, cuadrado. Después de ●, ▲ sigue ■."],
+      ["Una flecha gira un cuarto de vuelta en sentido horario: ↑, →, ↓, … ¿qué sigue?",["←","↑","→","↗"],0,"Cada giro continúa en sentido horario; después de ↓, la flecha apunta a la izquierda."],
+      ["¿Cuántos lados tiene un hexágono?",["6","5","7","8"],0,"El prefijo hexa- indica seis; un hexágono tiene seis lados."],
+      ["Una flecha ↑ se refleja en un espejo vertical. ¿Hacia dónde apunta su imagen?",["↑","↓","←","→"],0,"La reflexión vertical cambia izquierda y derecha, pero una flecha vertical sigue apuntando hacia arriba."],
+      ["Completa: ▲, ▲▲, ▲▲▲, … ¿qué grupo sigue?",["▲▲▲▲","▲▲","●●●●","▲"],0,"En cada paso se agrega un triángulo; el siguiente grupo contiene cuatro."],
+      ["Una ficha está en la esquina superior izquierda de una cuadrícula. Se mueve una casilla a la derecha y luego una hacia abajo. ¿Dónde termina?",["En la casilla central","En la esquina superior derecha","En la esquina inferior izquierda","En la esquina inferior derecha"],0,"Desde la esquina superior izquierda, derecha y luego abajo lleva a la casilla central."],
+      ["¿Qué figura tiene exactamente una línea curva cerrada y ningún vértice?",["Círculo","Triángulo","Rectángulo","Pentágono"],0,"El círculo tiene un borde curvo cerrado y no tiene vértices."],
+      ["Completa el patrón: ○, □, △, ○, □, …",["△","○","□","◇"],0,"El orden de tres figuras se repite; después de ○ y □ corresponde △."],
+      ["Un cubo tiene seis caras. Si se pintan todas sus caras, ¿cuántas caras pintadas tiene?",["6","4","8","12"],0,"El cubo tiene seis caras y todas se pintan."],
+      ["Una figura apunta al norte y gira media vuelta. ¿Hacia qué dirección queda?",["Sur","Este","Oeste","Norte"],0,"Media vuelta equivale a 180 grados; norte pasa a sur."],
+      ["¿Cuál figura tiene más lados?",["Octágono","Pentágono","Triángulo","Cuadrado"],0,"El octágono tiene ocho lados; los demás tienen cinco, tres y cuatro."],
+      ["En una fila de cuadrados, cada nuevo cuadrado comparte un lado con el anterior. ¿Cuántos lados exteriores tiene una fila de dos cuadrados?",["6","8","7","4"],0,"Dos cuadrados separados tendrían ocho lados; al compartir un lado interior, se restan dos: quedan seis."],
+      ["Completa el patrón: ←, ↑, →, ↓, …",["←","↑","→","↓"],0,"La flecha gira 90 grados en sentido horario; después de ↓ vuelve a ←."],
+      ["Una marca se desplaza así: arriba, derecha, abajo, izquierda. ¿Cuál es el siguiente movimiento?",["Arriba","Derecha","Abajo","Izquierda"],0,"El recorrido repite las cuatro direcciones; después de izquierda vuelve arriba."],
+      ["¿Cuál objeto tiene forma más cercana a una esfera?",["Pelota","Caja","Libro","Lata"],0,"Una pelota tiene forma aproximadamente esférica."],
+      ["Un rectángulo de 3 casillas por 2 casillas contiene cuántas casillas en total?",["6","5","8","9"],0,"Se cuentan 3 × 2 = 6 casillas."],
+      ["¿Qué figura resulta al girar un cuadrado un cuarto de vuelta sobre su centro?",["Un cuadrado","Un triángulo","Un círculo","Un rectángulo más largo"],0,"Un cuadrado conserva su forma al girar alrededor de su centro."],
+      ["Completa: ◆, ◇, ◆, ◇, …",["◆","◇","○","□"],0,"El patrón alterna rombo lleno y rombo vacío; corresponde el rombo lleno."],
+      ["Un triángulo apunta hacia arriba. Al girarlo media vuelta, ¿hacia dónde apunta?",["Hacia abajo","Hacia la derecha","Hacia la izquierda","Hacia arriba"],0,"Un giro de 180 grados invierte la orientación del triángulo."],
+      ["En una cuadrícula, una pieza se mueve dos casillas hacia arriba. ¿Qué dirección es opuesta a ese movimiento?",["Dos casillas hacia abajo","Dos casillas hacia la izquierda","Dos casillas hacia la derecha","Una casilla hacia arriba"],0,"La dirección opuesta de arriba es abajo, conservando las dos casillas."],
+      ["¿Cuántos vértices tiene un rectángulo?",["4","3","5","6"],0,"Un rectángulo tiene cuatro esquinas o vértices."],
+      ["Un patrón repite rojo, azul, verde. ¿Qué color ocupa la posición 8?",["Azul","Rojo","Verde","Amarillo"],0,"Las posiciones 1, 4 y 7 son rojas; 2, 5 y 8 son azules."],
+      ["Una hoja se dobla por la mitad una vez. ¿Cuántas capas quedan?",["2","1","3","4"],0,"Un doblez a la mitad produce dos capas."],
+      ["Un cubo tiene una cara superior y una inferior. ¿Cuántas caras laterales tiene?",["4","2","6","3"],0,"De las seis caras, dos son superior e inferior; las cuatro restantes son laterales."],
+      ["¿Cuál sólido tiene una base circular y termina en una punta?",["Cono","Cubo","Esfera","Cilindro"],0,"El cono tiene una base circular y un vértice superior."],
+      ["Completa la secuencia de formas: ○, ○○, ○○○, ○○○○, …",["Cinco círculos","Tres círculos","Cuatro cuadrados","Seis triángulos"],0,"La cantidad de círculos aumenta de uno en uno; siguen cinco."],
+      ["Una flecha apunta al este. Gira un cuarto de vuelta en sentido antihorario. ¿Hacia dónde apunta?",["Norte","Sur","Oeste","Este"],0,"Desde el este, un giro antihorario de 90 grados apunta al norte."],
+      ["¿Qué figura tiene cuatro lados iguales y cuatro ángulos rectos?",["Cuadrado","Romboide","Trapecio","Triángulo"],0,"El cuadrado tiene cuatro lados iguales y cuatro ángulos rectos."],
+      ["Dos cubos se colocan uno junto al otro compartiendo una cara. ¿Cuántas caras exteriores quedan visibles en total?",["10","12","8","6"],0,"Dos cubos tienen 12 caras; las dos caras que se tocan quedan internas, así que se ven 10."],
+      ["En un patrón de cuadros alternan blanco y negro en cada casilla. Si la primera es blanca, ¿de qué color es la tercera?",["Blanca","Negra","Gris","No se puede saber"],0,"La secuencia alterna blanco, negro, blanco; la tercera vuelve a ser blanca."]
+    ];
+    spatialData.forEach(([prompt,options,answer,explanation],i)=>{
+      const shift=(i*3+1)%options.length;const rotated=options.slice(shift).concat(options.slice(0,shift));
+      examBank.push({category:"Razonamiento espacial y patrones",prompt,options:rotated,answer:rotated.indexOf(options[answer]),explanation});
+    });
+
     function shuffled(items){
       const copy=items.slice();
       for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
@@ -479,117 +605,173 @@
       });
     }
 
+    
     const examDurations={20:25,50:60,75:90,100:120};
     const picker=document.getElementById("examPicker");
+    const setup=document.getElementById("examSetup");
     const examBox=document.getElementById("timedExam");
     const questionBox=document.getElementById("timedQuestion");
     const resultBox=document.getElementById("timedResult");
     const timerNode=document.getElementById("timer");
     const examLabel=document.getElementById("timedLabel");
+    const modeEyebrow=document.getElementById("modeEyebrow");
     const examProgress=document.getElementById("timedProgress");
     const examProgressText=document.getElementById("timedProgressText");
     const nextButton=document.getElementById("nextTimed");
-    let activeQuestions=[],examIndex=0,examCorrect=0,examSeconds=0,examClock=null,answeredCurrent=false,examFinished=false;
+    const previousButton=document.getElementById("previousTimed");
+    const skipButton=document.getElementById("skipTimed");
+    let activeQuestions=[],examIndex=0,examSeconds=0,examClock=null,examFinished=false;
+    let examAnswers=[],currentMode="practice",untimed=false,quizScale=1;
     function formatTime(seconds){const m=Math.floor(seconds/60),s=seconds%60;return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
-    function updateTimer(){timerNode.textContent=formatTime(examSeconds);timerNode.classList.toggle("warning",examSeconds<=60)}
-    function stopExam(){
-      if(examClock){clearInterval(examClock);examClock=null}
+    function updateTimer(){
+      timerNode.textContent=untimed?"Sin límite":formatTime(examSeconds);
+      timerNode.classList.toggle("warning",!untimed&&examSeconds<=60);
     }
-    function renderTimedQuestion(){
-      if(examFinished)return;
-      const item=activeQuestions[examIndex];
-      answeredCurrent=false;nextButton.disabled=true;nextButton.textContent="Siguiente pregunta →";
-      examProgress.max=activeQuestions.length;examProgress.value=examIndex;
-      examProgressText.textContent=(examIndex+1)+" / "+activeQuestions.length;
-      questionBox.innerHTML="";
-      const category=document.createElement("span");category.className="q-category";category.textContent=item.category;
-      const title=document.createElement("h3");title.id="timedQuestionTitle";title.textContent="Pregunta "+(examIndex+1)+": "+item.prompt;
-      const options=document.createElement("div");options.className="timed-options";options.setAttribute("role","radiogroup");options.setAttribute("aria-labelledby","timedQuestionTitle");
-      item.options.forEach((text,index)=>{
-        const label=document.createElement("label");label.className="timed-option";
-        const input=document.createElement("input");input.type="radio";input.name="timedAnswer";input.value=index;
-        input.addEventListener("change",()=>selectTimedAnswer(index,options,item));
-        const caption=document.createElement("span");caption.textContent=text;
-        label.append(input,caption);options.append(label);
-      });
-      questionBox.append(category,title,options);
-      questionBox.focus?.();
+    function stopExam(){if(examClock){clearInterval(examClock);examClock=null}}
+    function updateProgress(){
+      const completed=examAnswers.filter(answer=>answer!==null).length;
+      examProgress.max=activeQuestions.length;examProgress.value=completed;
+      examProgressText.textContent=completed+" respondidas · pregunta "+(examIndex+1)+" de "+activeQuestions.length;
     }
-    questionBox.tabIndex=-1;
-    function selectTimedAnswer(selected,options,item){
-      if(answeredCurrent||examFinished)return;
-      answeredCurrent=true;
-      const right=selected===item.answer;
-      if(right)examCorrect++;
-      examAnswers[examIndex]=selected;
+    function addFeedback(item,selected,options){
+      const isCorrect=selected===item.answer;
       options.querySelectorAll("input").forEach((input,index)=>{
         input.disabled=true;
         const row=input.closest(".timed-option");
         if(index===item.answer)row.classList.add("correct");
-        if(index===selected&&!right)row.classList.add("incorrect");
+        if(index===selected&&!isCorrect)row.classList.add("incorrect");
       });
-      const feedback=document.createElement("div");feedback.className="timed-feedback "+(right?"correct":"incorrect");feedback.setAttribute("role","status");
-      const heading=document.createElement("strong");heading.textContent=right?"Correcta.":"Incorrecta.";
+      const feedback=document.createElement("div");
+      feedback.className="timed-feedback "+(isCorrect?"correct":"incorrect");
+      feedback.setAttribute("role","status");
+      const heading=document.createElement("strong");heading.textContent=isCorrect?"Correcta.":"Incorrecta.";
       const detail=document.createElement("p");detail.textContent=item.explanation;detail.style.margin="6px 0 0";
       feedback.append(heading,detail);questionBox.append(feedback);
-      examProgress.value=examIndex+1;
-      nextButton.disabled=false;
-      nextButton.textContent=examIndex===activeQuestions.length-1?"Ver resultado":"Siguiente pregunta →";
     }
-    function finishTimedExam(expired=false){
+    function updateNavigation(){
+      const hasAnswer=examAnswers[examIndex]!==null;
+      previousButton.disabled=examIndex===0;
+      skipButton.classList.toggle("hidden",examIndex===activeQuestions.length-1);
+      nextButton.disabled=!hasAnswer&&examIndex<activeQuestions.length-1;
+      nextButton.textContent=examIndex===activeQuestions.length-1?"Finalizar y ver resultados":"Siguiente pregunta →";
+      updateProgress();
+    }
+    function renderTimedQuestion(){
       if(examFinished)return;
+      const item=activeQuestions[examIndex];
+      questionBox.innerHTML="";
+      questionBox.style.setProperty("--quiz-scale",quizScale);
+      const category=document.createElement("span");category.className="q-category";category.textContent=item.category;
+      const title=document.createElement("h3");title.id="timedQuestionTitle";title.textContent="Pregunta "+(examIndex+1)+": "+item.prompt;
+      const options=document.createElement("div");options.className="timed-options";options.setAttribute("role","radiogroup");options.setAttribute("aria-labelledby","timedQuestionTitle");
+      if(item.passage){
+        const passage=document.createElement("div");passage.className="reading-passage";passage.textContent=item.passage;
+        questionBox.append(category,passage,title);
+      }else questionBox.append(category,title);
+      item.options.forEach((text,index)=>{
+        const label=document.createElement("label");label.className="timed-option";
+        const input=document.createElement("input");input.type="radio";input.name="timedAnswer";input.value=index;
+        input.checked=examAnswers[examIndex]===index;
+        input.addEventListener("change",()=>selectTimedAnswer(index,options,item));
+        const caption=document.createElement("span");caption.textContent=text;
+        label.append(input,caption);options.append(label);
+      });
+      questionBox.append(options);
+      if(currentMode==="practice"&&examAnswers[examIndex]!==null)addFeedback(item,examAnswers[examIndex],options);
+      updateNavigation();
+      questionBox.focus();
+    }
+    questionBox.tabIndex=-1;
+    function selectTimedAnswer(selected,options,item){
+      if(examFinished)return;
+      examAnswers[examIndex]=selected;
+      if(currentMode==="practice")addFeedback(item,selected,options);
+      updateNavigation();
+    }
+    function finishTimedExam(expired=false,confirmed=false){
+      if(examFinished)return;
+      const unanswered=examAnswers.filter(answer=>answer===null).length;
+      if(unanswered&&!expired&&!confirmed){
+        const message="Quedan "+unanswered+" preguntas sin responder. Si terminas ahora, contarán como incorrectas. ¿Quieres ver el resultado?";
+        if(!window.confirm(message))return;
+      }
       examFinished=true;stopExam();examBox.classList.add("hidden");resultBox.classList.remove("hidden");
-      const total=activeQuestions.length,grade=(examCorrect/total*10).toFixed(1);
+      const total=activeQuestions.length;
+      const correctCount=activeQuestions.reduce((count,item,index)=>count+(examAnswers[index]===item.answer?1:0),0);
+      const grade=(correctCount/total*10).toFixed(1);
       resultBox.innerHTML="";
       const kicker=document.createElement("p");kicker.className="eyebrow";kicker.textContent=expired?"Tiempo finalizado":"Evaluación completada";
-      const heading=document.createElement("h3");heading.textContent="Este es el resultado de tu práctica";
+      const heading=document.createElement("h3");heading.textContent="Resultado de tu práctica";
       const line=document.createElement("div");line.className="score-line";
-      const score=document.createElement("strong");score.textContent=examCorrect+" / "+total;
+      const score=document.createElement("strong");score.textContent=correctCount+" / "+total;
       const gradeNode=document.createElement("span");gradeNode.className="score-grade";gradeNode.textContent="Nota: "+grade+" / 10";
       line.append(score,gradeNode);
-      const note=document.createElement("p");note.textContent=(expired?"El tiempo terminó. ":"")+"Respuestas correctas: "+examCorrect+" de "+total+". Las preguntas sin responder cuentan como incorrectas. Este puntaje solo describe esta práctica y no es una evaluación psicológica.";
+      const note=document.createElement("p");
+      note.textContent=(expired?"El tiempo terminó. ":"")+"Respuestas correctas: "+correctCount+" de "+total+". "+unanswered+" sin responder. El resultado es formativo y no constituye una evaluación psicológica.";
+      const areas=document.createElement("div");areas.className="area-results";areas.setAttribute("aria-label","Resultados por área");
+      const areaCounts={};
+      activeQuestions.forEach((item,index)=>{
+        if(!areaCounts[item.category])areaCounts[item.category]={correct:0,total:0};
+        areaCounts[item.category].total++;
+        if(examAnswers[index]===item.answer)areaCounts[item.category].correct++;
+      });
+      Object.entries(areaCounts).forEach(([name,stats])=>{
+        const card=document.createElement("div");card.className="area-result";
+        const title=document.createElement("strong");title.textContent=name;
+        const detail=document.createElement("span");detail.textContent=stats.correct+" de "+stats.total+" correctas · "+(stats.total?Math.round(stats.correct/stats.total*100):0)+"%";
+        card.append(title,detail);areas.append(card);
+      });
+      const advice=document.createElement("p");advice.className="area-advice";
+      const weakest=Object.entries(areaCounts).sort((a,b)=>(a[1].correct/a[1].total)-(b[1].correct/b[1].total))[0];
+      advice.textContent=weakest?"Para orientar el repaso, puedes volver a practicar «"+weakest[0]+"». Este resultado se basa solo en las preguntas incluidas en este intento.":"";
       const again=document.createElement("button");again.type="button";again.className="button";again.textContent="Elegir otra evaluación";
-      again.addEventListener("click",()=>{resultBox.classList.add("hidden");picker.classList.remove("hidden");resultBox.innerHTML="";document.getElementById("examPicker").scrollIntoView({behavior:"smooth",block:"center"})});
+      again.addEventListener("click",()=>{resultBox.classList.add("hidden");setup.classList.remove("hidden");resultBox.innerHTML="";setup.scrollIntoView({behavior:"smooth",block:"start"})});
       const review=document.createElement("div");review.className="answer-review";
-      const reviewTitle=document.createElement("h4");reviewTitle.textContent="Revisión de respuestas";
+      const reviewTitle=document.createElement("h4");reviewTitle.textContent=currentMode==="simulation"?"Respuestas y retroalimentación":"Revisión de respuestas";
       review.append(reviewTitle);
       activeQuestions.forEach((item,index)=>{
         const d=document.createElement("details");
         const summary=document.createElement("summary");
-        const correct=examAnswers[index]===item.answer;
-        summary.textContent=(correct?"Correcta":"Para revisar")+" · Pregunta "+(index+1)+" · "+item.category;
-        const p=document.createElement("p");p.textContent=(examAnswers[index]===null?"Sin respuesta. ":"")+"Respuesta correcta: "+item.options[item.answer]+". "+item.explanation;
+        const isCorrect=examAnswers[index]===item.answer;
+        summary.textContent=(examAnswers[index]===null?"Sin responder":isCorrect?"Correcta":"Para revisar")+" · Pregunta "+(index+1)+" · "+item.category;
+        const p=document.createElement("p");
+        p.textContent=(examAnswers[index]===null?"Sin respuesta. ":"")+"Respuesta correcta: "+item.options[item.answer]+". "+item.explanation;
         d.append(summary,p);review.append(d);
       });
-      resultBox.append(kicker,heading,line,note,again,review);
+      resultBox.append(kicker,heading,line,note,areas,advice,again,review);
       resultBox.focus();
     }
-    let examAnswers=[];
     function startTimedExam(size){
-      stopExam();examFinished=false;examIndex=0;examCorrect=0;answeredCurrent=false;
+      stopExam();examFinished=false;examIndex=0;
       activeQuestions=makeExamSet(size);
       examAnswers=Array(size).fill(null);
+      currentMode=document.querySelector('input[name="feedbackMode"]:checked').value;
+      untimed=document.getElementById("untimedToggle").checked;
       examSeconds=examDurations[size]*60;
-      examLabel.textContent=size+" preguntas · "+examDurations[size]+" minutos";
-      picker.classList.add("hidden");resultBox.classList.add("hidden");examBox.classList.remove("hidden");
+      modeEyebrow.textContent=currentMode==="practice"?"Práctica guiada":"Modo simulacro";
+      examLabel.textContent=size+" preguntas · "+(untimed?"sin temporizador":examDurations[size]+" minutos");
+      setup.classList.add("hidden");resultBox.classList.add("hidden");examBox.classList.remove("hidden");
       updateTimer();renderTimedQuestion();examBox.scrollIntoView({behavior:"smooth",block:"start"});
-      examClock=setInterval(()=>{examSeconds--;updateTimer();if(examSeconds<=0)finishTimedExam(true)},1000);
+      if(!untimed)examClock=setInterval(()=>{examSeconds--;updateTimer();if(examSeconds<=0)finishTimedExam(true,true)},1000);
     }
+    function moveTo(index){if(index<0||index>=activeQuestions.length)return;examIndex=index;renderTimedQuestion()}
     picker.querySelectorAll("[data-exam-size]").forEach(button=>button.addEventListener("click",()=>{
       const size=Number(button.dataset.examSize);
       if(examBank.length<size){window.alert("Esta modalidad no está disponible todavía.");return}
       startTimedExam(size);
     }));
     nextButton.addEventListener("click",()=>{
-      if(!answeredCurrent||examFinished)return;
-      const selected=questionBox.querySelector('input[name="timedAnswer"]:checked');
-      examAnswers[examIndex]=selected?Number(selected.value):null;
+      if(examFinished)return;
       if(examIndex===activeQuestions.length-1){finishTimedExam(false);return}
-      examIndex++;renderTimedQuestion();
+      if(examAnswers[examIndex]===null)return;
+      moveTo(examIndex+1);
     });
-    document.getElementById("quitExam").addEventListener("click",()=>{
-      if(window.confirm("¿Quieres salir? El resultado se calculará con las respuestas que ya diste y las preguntas restantes contarán como incorrectas."))finishTimedExam(false);
-    });
+    previousButton.addEventListener("click",()=>moveTo(examIndex-1));
+    skipButton.addEventListener("click",()=>moveTo(examIndex+1));
+    document.getElementById("quitExam").addEventListener("click",()=>finishTimedExam(false));
+    document.getElementById("fontDown").addEventListener("click",()=>{quizScale=Math.max(.85,Math.round((quizScale-.1)*10)/10);questionBox.style.setProperty("--quiz-scale",quizScale)});
+    document.getElementById("fontUp").addEventListener("click",()=>{quizScale=Math.min(1.5,Math.round((quizScale+.1)*10)/10);questionBox.style.setProperty("--quiz-scale",quizScale)});
+
   </script>
 </body>
 </html>
