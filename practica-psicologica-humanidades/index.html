@@ -208,7 +208,7 @@
       q.options.forEach((option,index)=>{
         const label=document.createElement("label");label.className="option"+(chosen[current]===index?" selected":"");
         const input=document.createElement("input");input.type="radio";input.name="answer";input.value=index;input.checked=chosen[current]===index;
-        input.addEventListener("change",()=>{chosen[current]=index;render()});
+        input.addEventListener("change",()=>{chosen[current]=index;group.querySelectorAll(".option").forEach((item,itemIndex)=>item.classList.toggle("selected",itemIndex===index));progress.value=chosen.filter(x=>x!==null).length;progressText.textContent=progress.value+" de "+questions.length+" respondidos"});
         const text=document.createElement("span");text.textContent=option;label.append(input,text);group.append(label);
       });
       const actions=document.createElement("div");actions.className="q-actions";
