@@ -113,6 +113,7 @@
     .exam-note{margin:18px 0 0;padding:14px 17px;border-radius:13px;background:#f7eee7;color:#704b38;font-size:.9rem}
     .timed-exam{margin-top:25px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow)}
     .timed-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+    .timed-tools{display:flex;align-items:center;gap:12px}.active-font-controls{margin:0}.active-font-controls span{display:none}
     .timed-label{font-weight:800}.timer{font-variant-numeric:tabular-nums;font-size:1.2rem;font-weight:900;color:var(--teal);padding:8px 13px;background:var(--teal2);border-radius:12px}
     .timer.warning{color:#a24428;background:#fff0e9}
     .timed-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-bottom:22px}
@@ -227,7 +228,7 @@
         <p class="exam-note"><strong>Sobre los tiempos:</strong> son sugerencias para esta práctica, no tiempos oficiales de la UES. El reloj comienza al iniciar el examen. Si se activa la opción sin temporizador, puedes avanzar a tu ritmo. Si el tiempo llega a cero, las preguntas sin responder cuentan como incorrectas.</p>
       </div>
       <div class="timed-exam hidden" id="timedExam">
-        <div class="timed-top"><div><span class="eyebrow" id="modeEyebrow">Evaluación</span><div class="timed-label" id="timedLabel"></div></div><div class="timer" id="timer" aria-label="Tiempo restante"></div></div>
+        <div class="timed-top"><div><span class="eyebrow" id="modeEyebrow">Evaluación</span><div class="timed-label" id="timedLabel"></div></div><div class="timed-tools"><div class="timer" id="timer" aria-label="Tiempo restante"></div><div class="font-controls active-font-controls" aria-label="Tamaño del texto de las preguntas"><button type="button" id="fontDownActive" aria-label="Reducir tamaño del texto">A−</button><button type="button" id="fontUpActive" aria-label="Aumentar tamaño del texto">A+</button></div></div></div>
         <div class="timed-progress"><progress id="timedProgress" max="100" value="0" aria-label="Progreso de evaluación"></progress><span id="timedProgressText"></span></div>
         <div id="timedQuestion" class="timed-question"></div>
         <div class="timed-controls">
@@ -771,6 +772,8 @@
     document.getElementById("quitExam").addEventListener("click",()=>finishTimedExam(false));
     document.getElementById("fontDown").addEventListener("click",()=>{quizScale=Math.max(.85,Math.round((quizScale-.1)*10)/10);questionBox.style.setProperty("--quiz-scale",quizScale)});
     document.getElementById("fontUp").addEventListener("click",()=>{quizScale=Math.min(1.5,Math.round((quizScale+.1)*10)/10);questionBox.style.setProperty("--quiz-scale",quizScale)});
+    document.getElementById("fontDownActive").addEventListener("click",()=>{quizScale=Math.max(.85,Math.round((quizScale-.1)*10)/10);questionBox.style.setProperty("--quiz-scale",quizScale)});
+    document.getElementById("fontUpActive").addEventListener("click",()=>{quizScale=Math.min(1.5,Math.round((quizScale+.1)*10)/10);questionBox.style.setProperty("--quiz-scale",quizScale)});
 
   </script>
 </body>
