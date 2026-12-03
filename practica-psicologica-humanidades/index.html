@@ -400,7 +400,11 @@
       ["En un estante hay 4 cajas. Cada caja tiene 3 paquetes y cada paquete tiene 2 hojas. ¿Cuántas hojas hay?",["24","12","18","9"],0,"4 × 3 × 2 = 24 hojas."],
       ["Una persona lee 15 páginas el lunes y 20 el martes. ¿Cuántas páginas más leyó el martes?",["5","10","15","35"],0,"20 − 15 = 5 páginas más."]
     ];
-    logicData.forEach(([prompt,options,answer,explanation])=>examBank.push({category:"Lógica y comprensión",prompt,options,answer,explanation}));
+    logicData.forEach(([prompt,options,answer,explanation],i)=>{
+      const shift=(i*3+1)%options.length;
+      const rotated=options.slice(shift).concat(options.slice(0,shift));
+      examBank.push({category:"Lógica y comprensión",prompt,options:rotated,answer:rotated.indexOf(options[answer]),explanation});
+    });
 
     const examDurations={20:25,50:60,75:90,100:120};
     const picker=document.getElementById("examPicker");
