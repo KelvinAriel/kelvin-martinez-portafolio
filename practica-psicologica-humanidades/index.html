@@ -320,7 +320,7 @@
       ["Un libro tiene 125 páginas y se leen 25 cada día. ¿En cuántos días se termina?",5,"125 ÷ 25 = 5 días.",1],
       ["En un grupo de 30 personas, 10% participa primero. ¿Cuántas personas son?",3,"10% equivale a 0.10; 30 × 0.10 = 3.",1],
       ["Una docente prepara 4 tarjetas para cada uno de 9 equipos. ¿Cuántas tarjetas necesita?",36,"4 × 9 = 36 tarjetas.",4],
-      ["Una actividad empieza a las 9:15 y dura 35 minutos. ¿A qué hora termina?",590,"9:15 son 555 minutos desde medianoche; 555 + 35 = 590, que corresponde a las 9:50.",5],
+      ["Una actividad empieza a las 9:15 y termina a las 9:50. ¿Cuántos minutos dura?",35,"De 9:15 a 9:50 transcurren 35 minutos.",5],
       ["Un cuaderno cuesta $6. ¿Cuánto cuestan 8 cuadernos?",48,"8 × $6 = $48.",6],
       ["Hay 72 estudiantes y se organizan en equipos de 8. ¿Cuántos equipos se forman?",9,"72 ÷ 8 = 9 equipos.",1],
       ["Una cantidad de 80 aumenta en 25%. ¿Cuál es la nueva cantidad?",100,"25% de 80 es 20; 80 + 20 = 100.",5],
@@ -444,6 +444,7 @@
       answeredCurrent=true;
       const right=selected===item.answer;
       if(right)examCorrect++;
+      examAnswers[examIndex]=selected;
       options.querySelectorAll("input").forEach((input,index)=>{
         input.disabled=true;
         const row=input.closest(".timed-option");
