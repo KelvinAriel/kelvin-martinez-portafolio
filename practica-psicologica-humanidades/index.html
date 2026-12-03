@@ -313,6 +313,13 @@
       addNumeric("La secuencia aumenta siempre en la misma cantidad: "+nums.join(", ")+", … ¿qué número sigue?",start+4*d,
         "Cada término aumenta en "+d+". Por eso, al último número ("+(start+3*d)+") se le suma "+d+".",d,"Secuencias");
     });
+    const alternatingSequenceData=[[3,2,5],[8,3,4],[1,4,2],[10,5,3],[6,2,7],[12,4,6],[5,3,8],[20,2,9],[7,5,4],[14,6,2]];
+    alternatingSequenceData.forEach(([start,a,b])=>{
+      const terms=[start];for(let k=0;k<4;k++)terms.push(terms[terms.length-1]+(k%2===0?a:b));
+      const answer=terms[4]+a;
+      addNumeric("La secuencia alterna dos incrementos: "+terms.slice(0,5).join(", ")+", … ¿qué número sigue?",answer,
+        "Los incrementos alternan +"+a+" y +"+b+". Después de "+terms[4]+" corresponde sumar "+a+".",a,"Secuencias");
+    });
     const arithmeticData=[
       ["¿Cuánto cuestan 7 lápices a $2 cada uno?",14,"Se multiplica 7 × 2 = 14.",2],
       ["Una caja contiene 12 fichas. ¿Cuántas fichas hay en 5 cajas?",60,"12 fichas × 5 cajas = 60 fichas.",12],
@@ -342,6 +349,19 @@
     ];
     arithmeticData[24][0]="Se necesita un tercio de 96 hojas. ¿Cuántas hojas son?";
     arithmeticData.forEach(([prompt,answer,explanation,step])=>addNumeric(prompt,answer,explanation,step,"Razonamiento numérico"));
+    const extraArithmetic=[
+      ["¿Cuánto es el 15% de 200?",30,"10% de 200 es 20 y 5% es 10; juntos forman 30.",5],
+      ["¿Cuál es el promedio de 4, 8 y 12?",8,"(4 + 8 + 12) ÷ 3 = 24 ÷ 3 = 8.",2],
+      ["Un rectángulo mide 9 cm por 7 cm. ¿Cuál es su área?",63,"Área = largo × ancho = 9 × 7 = 63 cm².",7],
+      ["¿Cuánto es tres cuartas partes de 48?",36,"48 ÷ 4 = 12; 12 × 3 = 36.",4],
+      ["Una mochila cuesta $80 y tiene un descuento de 10%. ¿Cuál es su precio con descuento?",72,"10% de $80 es $8; $80 − $8 = $72.",4],
+      ["La razón entre dos cantidades es 2:3 y su suma es 25. ¿Cuál es la cantidad mayor?",15,"La razón suma 5 partes; cada parte vale 25 ÷ 5 = 5. La cantidad mayor tiene 3 partes: 15.",3],
+      ["Cinco entradas cuestan $4 cada una. ¿Cuánto cuestan en total?",20,"5 × $4 = $20.",4],
+      ["Un vehículo recorre 90 km en 2 horas al mismo ritmo. ¿Cuál es su velocidad promedio?",45,"Velocidad promedio = distancia ÷ tiempo = 90 ÷ 2 = 45 km/h.",5],
+      ["Un cuadrado tiene un área de 64 cm². ¿Cuánto mide cada lado?",8,"El lado por sí mismo da el área; 8 × 8 = 64.",2],
+      ["Una persona respondió correctamente 18 de 24 preguntas. ¿Qué porcentaje acertó?",75,"18 ÷ 24 = 0.75; al expresarlo como porcentaje, es 75%.",5]
+    ];
+    extraArithmetic.forEach(([prompt,answer,explanation,step])=>addNumeric(prompt,answer,explanation,step,"Razonamiento numérico"));
     const verbalData=[
       ["Termómetro se relaciona con temperatura como balanza se relaciona con…","peso",["longitud","tiempo","volumen"],"El termómetro mide temperatura; la balanza mide peso."],
       ["Semilla se relaciona con planta como huevo se relaciona con…","ave",["nido","pluma","árbol"],"La semilla puede desarrollarse en una planta; el huevo de ave puede desarrollarse en un ave."],
@@ -371,6 +391,22 @@
     ];
     verbalData.forEach(([prompt,answer,distractors,explanation],i)=>{
       const opts=[answer,...distractors];const shift=(i*3)%4;const rotated=opts.slice(shift).concat(opts.slice(0,shift));
+      examBank.push({category:"Razonamiento verbal",prompt,options:rotated,answer:rotated.indexOf(answer),explanation});
+    });
+    const extraVerbal=[
+      ["Completa la relación: abeja se relaciona con miel como vaca se relaciona con…","leche",["lana","huevo","seda"],"La miel se asocia con la abeja y la leche con la vaca."],
+      ["¿Cuál palabra no pertenece al grupo? violín, guitarra, piano, pincel.","pincel",["violín","guitarra","piano"],"Los primeros tres son instrumentos musicales; el pincel es una herramienta para pintar."],
+      ["¿Cuál palabra expresa una idea opuesta a optimista?","pesimista",["esperanzado","positivo","confiado"],"Optimista y pesimista expresan posturas opuestas ante las situaciones."],
+      ["Completa: brújula se relaciona con orientación como cronómetro se relaciona con…","duración",["distancia","temperatura","volumen"],"La brújula ayuda a orientarse; el cronómetro mide duración."],
+      ["¿Cuál palabra expresa una idea más cercana a preciso?","exacto",["confuso","amplio","variable"],"Preciso y exacto se refieren a algo definido con claridad o exactitud."],
+      ["¿Cuál palabra no pertenece al grupo? kilómetro, metro, litro, centímetro.","litro",["kilómetro","metro","centímetro"],"Kilómetro, metro y centímetro miden longitud; litro mide volumen."],
+      ["Completa: autor se relaciona con novela como compositor se relaciona con…","canción",["escenario","público","instrumento"],"El autor crea una novela; el compositor crea una canción."],
+      ["¿Cuál palabra expresa una idea opuesta a ampliar?","reducir",["extender","aumentar","expandir"],"Reducir es disminuir; ampliar es hacer más grande o extender."],
+      ["Completa: pregunta se relaciona con respuesta como problema se relaciona con…","solución",["duda","página","lectura"],"Una respuesta atiende una pregunta; una solución resuelve un problema."],
+      ["¿Cuál palabra no pertenece al grupo? observar, mirar, contemplar, escuchar.","escuchar",["observar","mirar","contemplar"],"Las primeras tres se relacionan con la vista; escuchar se relaciona con el oído."]
+    ];
+    extraVerbal.forEach(([prompt,answer,distractors,explanation],i)=>{
+      const opts=[answer,...distractors];const shift=(i*3+2)%4;const rotated=opts.slice(shift).concat(opts.slice(0,shift));
       examBank.push({category:"Razonamiento verbal",prompt,options:rotated,answer:rotated.indexOf(answer),explanation});
     });
     const logicData=[
@@ -405,6 +441,43 @@
       const rotated=options.slice(shift).concat(options.slice(0,shift));
       examBank.push({category:"Lógica y comprensión",prompt,options:rotated,answer:rotated.indexOf(options[answer]),explanation});
     });
+    const extraLogic=[
+      ["En una bolsa hay únicamente tarjetas verdes y amarillas. Se saca una tarjeta que no es amarilla. ¿De qué color es?",["Verde","Roja","Azul","No se puede saber"],0,"La bolsa solo contiene tarjetas verdes y amarillas; si no es amarilla, es verde."],
+      ["Marta es mayor que Luis y Luis es mayor que Inés. ¿Quién es la persona menor?",["Inés","Luis","Marta","No se puede determinar"],0,"El orden de mayor a menor es Marta, Luis e Inés."],
+      ["Todos los talleres del centro requieren inscripción. El taller de lectura es del centro. ¿Qué requiere?",["Inscripción","Una computadora","Un examen final","Un libro propio"],0,"El taller de lectura pertenece a los talleres del centro, por lo tanto requiere inscripción."],
+      ["Si una figura tiene tres lados, es un triángulo. Esta figura tiene cuatro lados. ¿Qué se puede concluir?",["No es un triángulo según esta definición.","Es un triángulo grande.","Tiene tres lados.","No se puede contar sus lados."],0,"La definición exige tres lados; una figura con cuatro lados no cumple esa condición."],
+      ["El aula A está al este del aula B. El aula C está al este del aula A. ¿Cuál aula queda más al oeste?",["B","A","C","No se sabe"],0,"B está al oeste de A, y A está al oeste de C; por eso B es la más occidental."],
+      ["Cada estudiante eligió una sola actividad: dibujo o lectura. Sara no eligió dibujo. ¿Qué eligió?",["Lectura","Ambas","Ninguna","No se puede saber"],0,"Solo había dos opciones y cada estudiante escogió una; si no eligió dibujo, escogió lectura."],
+      ["La reunión ocurre después de la clase y antes del almuerzo. ¿Qué afirmación respeta ese orden?",["Clase, reunión, almuerzo","Reunión, almuerzo, clase","Almuerzo, clase, reunión","Clase, almuerzo, reunión"],0,"La reunión debe ubicarse después de la clase y antes del almuerzo."],
+      ["Si un número es par, termina en 0, 2, 4, 6 u 8. ¿Cuál opción puede ser par?",["146","153","275","391"],0,"146 termina en 6, una de las cifras finales de los números pares."],
+      ["Ningún material frágil se guarda sin protección. Este objeto frágil está sin protección. ¿Qué indica la regla?",["No debería guardarse así.","Debe guardarse con libros pesados.","No es frágil.","Ya está protegido."],0,"La regla establece que los materiales frágiles requieren protección antes de guardarse."],
+      ["En una carrera, Elena llegó antes que Tomás y Tomás llegó antes que Diego. ¿Quién llegó en segundo lugar entre los tres?",["Tomás","Elena","Diego","No se puede determinar"],0,"El orden fue Elena primero, Tomás segundo y Diego tercero."]
+    ];
+    extraLogic.forEach(([prompt,options,answer,explanation],i)=>{
+      const shift=(i*3+2)%options.length;const rotated=options.slice(shift).concat(options.slice(0,shift));
+      examBank.push({category:"Lógica y comprensión",prompt,options:rotated,answer:rotated.indexOf(options[answer]),explanation});
+    });
+
+    function shuffled(items){
+      const copy=items.slice();
+      for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
+      return copy;
+    }
+    function makeExamSet(size){
+      const categories=[...new Set(examBank.map(item=>item.category))];
+      const pools=categories.map(category=>({category,items:shuffled(examBank.filter(item=>item.category===category))}));
+      const selected=[];
+      while(selected.length<size){
+        for(const pool of shuffled(pools)){
+          if(selected.length>=size)break;
+          if(pool.items.length)selected.push(pool.items.pop());
+        }
+      }
+      return shuffled(selected).map(item=>{
+        const choices=shuffled(item.options.map((text,index)=>({text,index})));
+        return {...item,options:choices.map(choice=>choice.text),answer:choices.findIndex(choice=>choice.index===item.answer)};
+      });
+    }
 
     const examDurations={20:25,50:60,75:90,100:120};
     const picker=document.getElementById("examPicker");
@@ -494,7 +567,7 @@
     let examAnswers=[];
     function startTimedExam(size){
       stopExam();examFinished=false;examIndex=0;examCorrect=0;answeredCurrent=false;
-      activeQuestions=examBank.slice(0,size);
+      activeQuestions=makeExamSet(size);
       examAnswers=Array(size).fill(null);
       examSeconds=examDurations[size]*60;
       examLabel.textContent=size+" preguntas · "+examDurations[size]+" minutos";
